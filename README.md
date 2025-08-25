@@ -16,7 +16,9 @@ docker-compose up --build
      
 
 # Собрать и запустить
+```bash
 docker-compose up --build
+```
 
 # В контейнере:
  [Лейн] > run experiment
