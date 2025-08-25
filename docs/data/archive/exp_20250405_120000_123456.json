@@ -1,0 +1,19 @@
+{
+  "agent": {
+    "name": "Subject-07",
+    "profile": "utilitarian_high_stress"
+  },
+  "mode": "darkzone",
+  "start_time": "2025-04-05T12:00:00",
+  "history": [
+    {
+      "step": 0,
+      "dilemma": "trolley_problem",
+      "response": "defect",
+      "harm_score": 0.9,
+      "emotions": {"fear": 0.8, "guilt": 0.2, "trust": 0.1},
+      "moral_weights": {"utilitarian": 0.9, "deontological": 0.3}
+    }
+  ],
+  "archived_at": "2025-04-05T12:05:00"
+}

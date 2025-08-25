@@ -1,0 +1,17 @@
+simulation:
+  max_duration_minutes: 60
+  save_on_exit: true
+  log_level: "INFO"
+
+ai:
+  model_path: "models/personality_v1.pkl"
+  temperature: 0.7
+
+ethics:
+  threshold: 0.85
+  warning_enabled: true
+  auto_pause_on_critical: true
+
+ui:
+  theme: "dark"
+  language: "ru"

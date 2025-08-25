@@ -1,0 +1,7 @@
+{
+  "agent_id": "john",
+  "dilemma_id": "trolley_problem",
+  "response": "defect",
+  "risk_score": 0.82,
+  "consequence_tree": [...]
+}

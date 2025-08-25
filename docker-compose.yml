@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models:/app/models
+      - ./reports:/app/reports
+    environment:
+      - FLASK_ENV=development
+    depends_on:
+      - redis
+
+  frontend:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "3000:3000"
+    command: >
+      sh -c "npm install && npm start"
+    depends_on:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  jupyter:
+    image: python:3.10
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8888:8888"
+    command: >
+      sh -c "pip install -r requirements.txt &&
+             jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root"
+    depends_on:
+      - backend
